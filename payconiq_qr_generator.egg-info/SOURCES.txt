@@ -1,0 +1,10 @@
+README.md
+setup.py
+payconiq_qr/__init__.py
+payconiq_qr/generator.py
+payconiq_qr_generator.egg-info/PKG-INFO
+payconiq_qr_generator.egg-info/SOURCES.txt
+payconiq_qr_generator.egg-info/dependency_links.txt
+payconiq_qr_generator.egg-info/requires.txt
+payconiq_qr_generator.egg-info/top_level.txt
+tests/test_package_import.py

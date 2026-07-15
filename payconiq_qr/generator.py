@@ -99,10 +99,12 @@ def generate_payconiq_qr(
         default_qr_color=color or "magenta",
     )
     payconiq = PayconiqQR(config)
+    desc = description if len(description) > 35 else description[:35]
+
     return payconiq.create_qr(
         amount_cents=amount_cents,
         reference=reference,
-        description=description,
+        description=desc,
         filename=filename,
         size=size,
         fmt=fmt,

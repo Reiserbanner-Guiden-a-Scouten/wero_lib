@@ -1,7 +1,7 @@
 from .generator import (
-    PayconiqConfig,
-    PayconiqQR,
-    generate_payconiq_qr,
+    WeroConfig,
+    WeroQR,
+    generate_wero_qr,
 )
 
-__all__ = ["PayconiqConfig", "PayconiqQR", "generate_payconiq_qr"]
+__all__ = ["WeroConfig", "WeroQR", "generate_wero_qr"]

@@ -12,7 +12,9 @@ WERO_QR_BASE = "https://wero-qr.buckaroo.io/invoice?storeId={storeId}&amount={am
 
 @dataclass
 class WeroConfig:
-    variant: str = "card"
+    storeId: str
+    variant: Optional[str] = "card"
+
 class WeroQR:
     def __init__(self, config: WeroConfig):
             self.config = config
@@ -26,8 +28,8 @@ class WeroQR:
         output_path.write_bytes(response.content)
         return str(output_path)
      
-    def create_code(self, filename: str, storeId: str, amount: int, reference:str, description:str, variant:str):
-        qr_link = WERO_QR_BASE.format(storeId=storeId, amount=amount, reference=reference, description=description, variant=variant)
+    def create_code(self, filename: str, amount: int, reference:str, description:str):
+        qr_link = WERO_QR_BASE.format(storeId=self.config.storeId, amount=amount, reference=reference, description=description, variant=self.config.variant)
         return self.download_qr(qr_link, filename)
 
 def generate_wero_qr(
@@ -39,15 +41,13 @@ def generate_wero_qr(
     variant: Optional[str] = "card",
 ) -> str:
     """Convenience function to generate a QR code from another project."""
-    config = WeroConfig(variant=variant or "card")
+    config = WeroConfig(storeId=storeId, variant=variant)
     wero = WeroQR(config)
     return wero.create_code(
         filename=filename,
-        storeId=storeId,
         amount=amount,
         reference=reference,
-        description=description,
-        variant=variant or "card",
+        description=description
     )
 
 

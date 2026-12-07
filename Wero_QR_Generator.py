@@ -7,7 +7,7 @@ __all__ = ["WeroConfig", "WeroQR", "generate_wero_qr"]
 
 if __name__ == "__main__":
     file = generate_wero_qr(
-        storeId="",
+        storeId="s_47Lw2L4x",
         amount=1000,
         reference="your_reference",
         description="your_description",

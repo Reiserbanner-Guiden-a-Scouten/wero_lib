@@ -13,10 +13,10 @@ pip install -e .
 ## Usage
 
 ```python
-from payconiq_qr import PayconiqConfig, PayconiqQR
+from wero_qr import WeroConfig, WeroQR
 
-config = PayconiqConfig(merchant_token="your-merchant-token")
-qr = PayconiqQR(config)
+config = WeroConfig(storeId="12345")
+qr = WeroQR(config)
 
 path = qr.create_qr(
     amount_cents=1234,
@@ -31,9 +31,10 @@ print(path)
 You can also use the convenience function:
 
 ```python
-from payconiq_qr import generate_payconiq_qr
+from wero_qr import generate_wero_qr
 
-generate_payconiq_qr(
+generate_wero_qr(
+    storeId="12345"
     amount_cents=1234,
     reference="invoice-001",
     description="Test payment",

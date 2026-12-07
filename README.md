@@ -1,4 +1,4 @@
-# Payconiq QR Generator
+# Wero QR Generator
 
 This project can now be imported as a Python package from another project.
 

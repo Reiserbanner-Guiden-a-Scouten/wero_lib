@@ -1,6 +1,6 @@
-"""Compatibility wrapper for the package-based Payconiq QR generator."""
+"""Compatibility wrapper for the package-based Wero QR generator."""
 
-from payconiq_qr import WeroConfig, WeroQR, generate_wero_qr
+from wero_qr import WeroConfig, WeroQR, generate_wero_qr
 
 __all__ = ["WeroConfig", "WeroQR", "generate_wero_qr"]
 
